@@ -1,0 +1,114 @@
+{
+  "_version": "1.83.0",
+  "sap.app": {
+    "id": "combobox",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.22.0",
+      "toolsId": "82ec3447-ad3c-41f3-852a-744b1370e37b"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/V2/(S(mrd3vmkn43x4pvzxvtvjmjjf))/OData/OData.svc/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.146.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "combobox.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "combobox.view",
+        "async": true,
+        "viewPath": "combobox.view"
+      },
+      "routes": [
+        {
+          "name": "Routecombobox",
+          "pattern": ":?query:",
+          "target": [
+            "Targetcombobox"
+          ]
+        }
+      ],
+      "targets": {
+        "Targetcombobox": {
+          "id": "combobox",
+          "name": "combobox"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "combobox.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

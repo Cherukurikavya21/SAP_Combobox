@@ -1,0 +1,70 @@
+<mvc:View controllerName="combobox.controller.combobox"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+
+    <Page id="_IDGenPage1" title="Data">
+
+        <Select id="_IDGenSelect" change="onSelectionChange">
+            <items>
+                <core:Item id="_IDGenItem" key="Products" text="Product"/>
+                <core:Item id="_IDGenItem1" key="Categories" text="Category"/>
+                <core:Item id="_IDGenItem2" key="Suppliers" text="Supplier"/>
+            </items>
+        </Select>
+
+        <Table id="dataTable" visible="false">
+            <columns>
+                <Column id="_IDGenColumn">
+                    <Text id="_IDGenText" text="Name"/>
+                </Column>
+            </columns>
+        </Table>
+
+        <f:SimpleForm id="productForm" visible="false" title="Details">
+
+            <Label id="_IDGenLabel" text="ID"/>
+            <Text id="_IDGenText1" text="{ID}"/>
+
+            <Label id="_IDGenLabel1" text="Name"/>
+            <Text id="_IDGenText2" text="{Name}"/>
+
+            <Label id="_IDGenLabel2" text="Price"/>
+            <Text id="_IDGenText3" text="{Price}"/>
+
+            <Label id="_IDGenLabel3" text="Rating"/>
+            <Text id="_IDGenText4" text="{Rating}"/>
+
+        </f:SimpleForm>
+
+        <f:SimpleForm id="categoryForm" title="Category Details" visible="false">
+    <f:content>
+        <Label id="_IDGenLabel6" text="ID"/>
+        <Input id="_IDGenInput" value="{ID}" />
+
+        <Label id="_IDGenLabel5" text="Category Name"/>
+        <Input id="_IDGenInput6" value="{Name}" />
+    </f:content>
+</f:SimpleForm>
+
+<f:SimpleForm id="supplierForm" title="Supplier Address" visible="false">
+    <f:content>
+
+        <Label id="_IDGenLabel7" text="City"/>
+        <Input id="_IDGenInput8" value="{Address/City}" />
+
+         <Label id="_IDGenLabel8"  text="State"/>
+        <Input id="_IDGenInput1" value="{Address/State}" />
+
+         <Label id="_IDGenLabel9"  text="Country"/>
+        <Input id="_IDGenInput2" value="{Address/Country}" />
+
+
+
+    </f:content>
+</f:SimpleForm>
+
+
+    </Page>
+</mvc:View>
